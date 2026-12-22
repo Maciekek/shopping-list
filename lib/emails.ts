@@ -58,7 +58,7 @@ const sendShareEmail = async ({
       replyTo: from,
       subject: props.copy.subject,
       text: sharedListNotifyText(props),
-      html: render(SharedListNotifyEmail(props))
+      html: await render(SharedListNotifyEmail(props))
     });
   } catch (error) {
     console.error('[emails] failed to send share email to', to, error);
@@ -103,7 +103,7 @@ const sendInviteEmail = async ({
       replyTo: from,
       subject: props.copy.subject,
       text: sharedListNotifyText(props),
-      html: render(SharedListNotifyEmail(props))
+      html: await render(SharedListNotifyEmail(props))
     });
   } catch (error) {
     console.error('[emails] failed to send invite email to', to, error);

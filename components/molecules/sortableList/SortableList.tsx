@@ -25,7 +25,6 @@ import {
   restrictToVerticalAxis,
   restrictToWindowEdges
 } from '@dnd-kit/modifiers';
-import { Container } from '@react-email/components';
 
 interface SortableListProps<T> {
   list: Array<T & { uuid: string }>;
