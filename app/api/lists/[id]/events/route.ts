@@ -17,9 +17,9 @@ const PING_MS = 25_000;
  */
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  const listId = params.id;
+  const { id: listId } = await params;
   const list = await db.lists.getListById({ listId });
 
   if (!list || isError(list)) {

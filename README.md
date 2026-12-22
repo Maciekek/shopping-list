@@ -8,7 +8,7 @@ Live: https://shopylist.pl
 
 ## Stack
 
-Next.js 14 (App Router, server actions), Prisma + PostgreSQL, Auth.js with Google,
+Next.js 15 (App Router, server actions), Prisma + PostgreSQL, Auth.js with Google,
 Tailwind + Radix UI, next-intl (Polish default, English when the browser prefers it),
 nodemailer over Brevo SMTP, Gemini for category sorting.
 

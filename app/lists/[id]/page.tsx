@@ -6,9 +6,10 @@ import { isError } from '@/lib/utils';
 import { getTranslations } from 'next-intl/server';
 import { auth } from '@/app/auth';
 
-export default async function ListPage({ params }: { params: { id: string } }) {
+export default async function ListPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const [listDetails, session] = await Promise.all([
-    getList(params.id, true) as Promise<ListOrError>,
+    getList(id, true) as Promise<ListOrError>,
     auth()
   ]);
 
@@ -23,7 +24,7 @@ export default async function ListPage({ params }: { params: { id: string } }) {
         list={listDetails as ListWithUsersAndShare}
         user={session!.user}
       />
-      <List list={listDetails} listId={params.id} isReadOnly={false} />
+      <List list={listDetails} listId={id} isReadOnly={false} />
     </>
   );
 }

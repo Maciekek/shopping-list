@@ -8,9 +8,10 @@ import { JoinInviteButton } from '@/components/molecules/JoinInviteButton';
 
 export const dynamic = 'force-dynamic';
 
-export default async function InvitePage({ params }: { params: { token: string } }) {
+export default async function InvitePage({ params }: { params: Promise<{ token: string }> }) {
+  const { token } = await params;
   const [invite, session, t] = await Promise.all([
-    getInvite(params.token),
+    getInvite(token),
     auth(),
     getTranslations('Invite')
   ]);
@@ -52,7 +53,7 @@ export default async function InvitePage({ params }: { params: { token: string }
         <p className="text-sm text-gray-500">
           {session ? t('joinHint') : t('signInHint')}
         </p>
-        <JoinInviteButton token={params.token} isSignedIn={!!session} />
+        <JoinInviteButton token={token} isSignedIn={!!session} />
       </div>
     </main>
   );

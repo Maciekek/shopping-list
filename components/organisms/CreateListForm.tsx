@@ -1,5 +1,5 @@
 'use client';
-import { useFormState } from 'react-dom';
+import { useActionState } from 'react';
 
 import { SubmitFormButton } from '@/components/molecules/SubmitFormButton';
 import { Input } from '@/components/atoms/Input';
@@ -11,7 +11,7 @@ const initialState = {
 };
 
 export function CreateListForm() {
-  const [state, formAction] = useFormState(createList, initialState);
+  const [state, formAction] = useActionState<any, FormData>(createList, initialState);
   const t = useTranslations('CreateList');
   const tErrors = useTranslations('Errors');
 

@@ -16,6 +16,7 @@ const { version } = JSON.parse(readFileSync(new URL('./package.json', import.met
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
+  outputFileTracingRoot: import.meta.dirname,
   // Shown in the footer; bump "version" in package.json with each release.
   env: {
     NEXT_PUBLIC_APP_VERSION: version

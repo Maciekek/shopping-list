@@ -9,9 +9,10 @@ import { JoinPublicListButton } from '@/components/molecules/JoinPublicListButto
 export default async function SharedListPage({
   params
 }: {
-  params: { token: string };
+  params: Promise<{ token: string }>;
 }) {
-  const list: SharedList = await getPublicList(params.token);
+  const { token } = await params;
+  const list: SharedList = await getPublicList(token);
   const session = await auth();
   const t = await getTranslations('List');
 
@@ -36,7 +37,7 @@ export default async function SharedListPage({
         <div className="flex items-center gap-2 flex-none">
           {isReadOnly && <Badge variant="secondary">{t('readOnly')}</Badge>}
           {canJoin && (
-            <JoinPublicListButton token={params.token} isSignedIn={!!session} />
+            <JoinPublicListButton token={token} isSignedIn={!!session} />
           )}
           {isMember && (
             <Badge variant="secondary">{t('savedHint')}</Badge>

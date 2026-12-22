@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState, useTransition } from 'react';
+import { useActionState, useEffect, useRef, useState, useTransition } from 'react';
 import { Check, Copy, Link2, Mail, Share2, Trash2, X } from 'lucide-react';
-import { useFormState } from 'react-dom';
 import { useLocale, useTranslations } from 'next-intl';
 import { Session } from 'next-auth';
 import { isUndefined } from 'lodash';
@@ -80,7 +79,7 @@ export function ShareListDialog({
     );
   }, []);
 
-  const [shareFormState, formAction] = useFormState(shareList, {
+  const [shareFormState, formAction] = useActionState<any, FormData>(shareList, {
     email: '',
     listId: list.id
   });

@@ -8,13 +8,14 @@ import { Badge } from '@/components/atoms/Badge';
 
 export const dynamic = 'force-dynamic';
 
-export default async function AdminUserPage({ params }: { params: { id: string } }) {
+export default async function AdminUserPage({ params }: { params: Promise<{ id: string }> }) {
   const admin = await getAdminUser();
   // Non-admins get a 404, not a 403: the page should not reveal it exists.
   if (!admin) notFound();
 
+  const { id } = await params;
   const [details, t, locale] = await Promise.all([
-    getAdminUserDetails(params.id),
+    getAdminUserDetails(id),
     getTranslations('Admin'),
     getLocale()
   ]);

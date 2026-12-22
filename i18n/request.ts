@@ -8,10 +8,10 @@ import {
 } from './config';
 
 export default getRequestConfig(async () => {
-  const cookieLocale = cookies().get(LOCALE_COOKIE)?.value;
+  const cookieLocale = (await cookies()).get(LOCALE_COOKIE)?.value;
   const locale: Locale = isLocale(cookieLocale)
     ? cookieLocale
-    : localeFromAcceptLanguage(headers().get('accept-language'));
+    : localeFromAcceptLanguage((await headers()).get('accept-language'));
 
   return {
     locale,
