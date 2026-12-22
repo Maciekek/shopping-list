@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { getAdminUserDetails } from '@/actions/admin';
 import { getAdminUser } from '@/lib/admin';
+import { ADMIN_TIME_ZONE } from '@/lib/timeZone';
 import { Badge } from '@/components/atoms/Badge';
 
 export const dynamic = 'force-dynamic';
@@ -22,10 +23,14 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
   if (!details) notFound();
 
   const { user, logins, lists } = details;
-  const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
+  const dateFormat = new Intl.DateTimeFormat(locale, {
+    dateStyle: 'medium',
+    timeZone: ADMIN_TIME_ZONE
+  });
   const dateTimeFormat = new Intl.DateTimeFormat(locale, {
     dateStyle: 'medium',
-    timeStyle: 'short'
+    timeStyle: 'short',
+    timeZone: ADMIN_TIME_ZONE
   });
 
   return (

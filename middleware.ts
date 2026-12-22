@@ -7,7 +7,8 @@ export async function middleware(request: NextRequest) {
 
   if (!session) {
     const signInUrl = new URL('/api/auth/signin', request.url);
-    signInUrl.searchParams.set('callbackUrl', request.nextUrl.href);
+    const { pathname, search } = request.nextUrl;
+    signInUrl.searchParams.set('callbackUrl', pathname + search);
     return NextResponse.redirect(signInUrl);
   }
 }

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { deleteUserAsAdmin } from '@/actions/admin';
+import { ADMIN_TIME_ZONE } from '@/lib/timeZone';
 import { Button } from '@/components/atoms/Button';
 import { useToast } from '@/hooks/use-toast';
 import {
@@ -42,10 +43,14 @@ export function AdminUsersTable({
   const tErrors = useTranslations('Errors');
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
-  const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
+  const dateFormat = new Intl.DateTimeFormat(locale, {
+    dateStyle: 'medium',
+    timeZone: ADMIN_TIME_ZONE
+  });
   const dateTimeFormat = new Intl.DateTimeFormat(locale, {
     dateStyle: 'medium',
-    timeStyle: 'short'
+    timeStyle: 'short',
+    timeZone: ADMIN_TIME_ZONE
   });
 
   const remove = (user: AdminUserRow) => {
