@@ -33,4 +33,10 @@ const serwist = new Serwist({
   }
 });
 
+self.addEventListener('fetch', (event) => {
+  if (event.request.headers.get('accept')?.includes('text/event-stream')) {
+    event.stopImmediatePropagation();
+  }
+});
+
 serwist.addEventListeners();
